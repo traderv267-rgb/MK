@@ -1,0 +1,13 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Resumes are completely private — never publicly readable or writable from client.
+    // Uploads and authenticated downloads go exclusively through server-side Firebase Admin SDK.
+    match /resumes/{allPaths=**} {
+      allow read, write: if false;
+    }
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}
